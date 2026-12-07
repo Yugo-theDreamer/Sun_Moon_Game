@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dgko8vye28eaa"]
+
+[ext_resource type="Script" uid="uid://brxb3nay7mv6w" path="res://Scripts/moon_player.gd" id="1_kvcog"]
+[ext_resource type="Texture2D" uid="uid://rbmvhd5h2n8e" path="res://Assets/Animation_Frames/idle frame 1.png" id="2_ypktx"]
+[ext_resource type="Texture2D" uid="uid://dj0p4dx80cg7e" path="res://Assets/Animation_Frames/idle frame 2.png" id="3_fnfm8"]
+[ext_resource type="Texture2D" uid="uid://qke3x3ud704k" path="res://Assets/Animation_Frames/walk frame 1.png" id="4_wbkd6"]
+[ext_resource type="Texture2D" uid="uid://b3v6jtglj43un" path="res://Assets/Animation_Frames/walk frame 2.png" id="5_1nimd"]
+[ext_resource type="Texture2D" uid="uid://bwvrjd4rgilm7" path="res://Assets/Animation_Frames/walk frame 3.png" id="6_oddyk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j0yb0"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ypktx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fnfm8")
+}],
+"loop": 1,
+"name": &"moon_idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_wbkd6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1nimd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_oddyk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1nimd")
+}],
+"loop": 1,
+"name": &"moon_walk",
+"speed": 2.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0yb0"]
+size = Vector2(304, 60)
+
+[node name="Moon_Player" type="CharacterBody2D" unique_id=1834470492]
+script = ExtResource("1_kvcog")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=915890965]
+position = Vector2(-1.5258787e-05, -287.26077)
+scale = Vector2(0.47826084, 0.47826105)
+sprite_frames = SubResource("SpriteFrames_j0yb0")
+animation = &"moon_idle"
+autoplay = "moon_idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1648252230]
+position = Vector2(24, -40)
+shape = SubResource("RectangleShape2D_j0yb0")
+
+[node name="Camera2D" type="Camera2D" parent="CollisionShape2D" unique_id=1988383075]
+position = Vector2(-16, -288)

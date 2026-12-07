@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c4hynh4dymex7"]
+
+[ext_resource type="PackedScene" uid="uid://dgko8vye28eaa" path="res://Scenes/moon_player.tscn" id="1_ide0r"]
+[ext_resource type="Texture2D" uid="uid://dg5fflusyygs2" path="res://Assets/background Moony concept art.png" id="1_j71qv"]
+[ext_resource type="Script" uid="uid://cy7ptowoigtlf" path="res://Scripts/background_moon.gd" id="1_jt7s6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0yb0"]
+size = Vector2(1920, 792)
+
+[node name="Background_Moon" type="Node2D" unique_id=637204056]
+script = ExtResource("1_jt7s6")
+
+[node name="BackgroundMoonyConceptArt" type="Sprite2D" parent="." unique_id=688644090]
+position = Vector2(960, 539.99994)
+scale = Vector2(0.5419136, 0.45723954)
+texture = ExtResource("1_j71qv")
+
+[node name="Moon_Player" parent="." unique_id=1834470492 instance=ExtResource("1_ide0r")]
+
+[node name="Sperrzone" type="Area2D" parent="." unique_id=341923000]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sperrzone" unique_id=1871125159]
+position = Vector2(960, 396)
+shape = SubResource("RectangleShape2D_j0yb0")

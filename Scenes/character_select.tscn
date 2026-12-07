@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://biyx4qb5jrvtd"]
+
+[ext_resource type="Script" uid="uid://b44w0hqfni1c2" path="res://Scripts/character_select.gd" id="1_wqg5r"]
+[ext_resource type="FontFile" uid="uid://4hdkri0mv2nd" path="res://Assets/lazy_dog.ttf" id="2_2b87j"]
+[ext_resource type="Texture2D" uid="uid://c0uucxen7l37q" path="res://Assets/Sun Character edit.png" id="3_2b87j"]
+[ext_resource type="Texture2D" uid="uid://rbmvhd5h2n8e" path="res://Assets/Animation_Frames/idle frame 1.png" id="3_krxhl"]
+[ext_resource type="Texture2D" uid="uid://dj0p4dx80cg7e" path="res://Assets/Animation_Frames/idle frame 2.png" id="4_72d1u"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j0yb0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_krxhl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_krxhl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_72d1u")
+}],
+"loop": 1,
+"name": &"moon_idle_title",
+"speed": 1.0
+}]
+
+[node name="Character_Select" type="Node2D" unique_id=223192847]
+script = ExtResource("1_wqg5r")
+
+[node name="ColorRect_Moon" type="ColorRect" parent="." unique_id=1037393762]
+offset_right = 960.0
+offset_bottom = 1080.0
+color = Color(0.10980392, 0.07058824, 0.23529412, 1)
+metadata/_edit_lock_ = true
+
+[node name="ColorRect_Sun" type="ColorRect" parent="." unique_id=237482143]
+offset_left = 960.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.85882354, 0.65882355, 0.2784314, 1)
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1688900490]
+offset_left = 472.0
+offset_top = 88.0
+offset_right = 1528.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(0.29411766, 0.30588236, 0.49803922, 1)
+theme_override_fonts/font = ExtResource("2_2b87j")
+theme_override_font_sizes/font_size = 100
+text = "Choose your "
+
+[node name="Label2" type="Label" parent="." unique_id=1639168575]
+offset_left = 984.0
+offset_top = 88.0
+offset_right = 1544.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(0.61960787, 0.41568628, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_2b87j")
+theme_override_font_sizes/font_size = 100
+text = "Character !"
+
+[node name="Button_Moon" type="Button" parent="." unique_id=520395418]
+offset_left = 264.0
+offset_top = 272.0
+offset_right = 672.0
+offset_bottom = 899.2001
+flat = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Button_Moon" unique_id=222725223]
+position = Vector2(208.00012, 295.99997)
+scale = Vector2(0.4917396, 0.49173963)
+sprite_frames = SubResource("SpriteFrames_j0yb0")
+animation = &"moon_idle_title"
+autoplay = "moon_idle_title"
+
+[node name="Label_Moon" type="Label" parent="Button_Moon" unique_id=1848406496]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 648.0
+offset_right = 315.0
+offset_bottom = 717.0
+theme_override_colors/font_color = Color(0.29411766, 0.30588236, 0.49803922, 1)
+theme_override_fonts/font = ExtResource("2_2b87j")
+theme_override_font_sizes/font_size = 70
+text = "Moon"
+
+[node name="Button_Sun" type="Button" parent="." unique_id=586131240]
+offset_left = 1248.0
+offset_top = 272.0
+offset_right = 1656.0
+offset_bottom = 899.2001
+flat = true
+
+[node name="SunCharacterEdit" type="Sprite2D" parent="Button_Sun" unique_id=1545477482]
+position = Vector2(207.99988, 296)
+scale = Vector2(0.7144709, 0.7144709)
+texture = ExtResource("3_2b87j")
+
+[node name="Label_Sun" type="Label" parent="Button_Sun" unique_id=479410807]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 648.0
+offset_right = 267.0
+offset_bottom = 717.0
+theme_override_colors/font_color = Color(0.61960787, 0.41568628, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_2b87j")
+theme_override_font_sizes/font_size = 70
+text = "Sun"
+
+[connection signal="mouse_entered" from="ColorRect_Moon" to="." method="_on_color_rect_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect_Moon" to="." method="_on_color_rect_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect_Sun" to="." method="_on_color_rect_2_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect_Sun" to="." method="_on_color_rect_sun_mouse_exited"]
+[connection signal="mouse_entered" from="Button_Moon" to="." method="_on_button_moon_mouse_entered"]
+[connection signal="mouse_exited" from="Button_Moon" to="." method="_on_button_moon_mouse_exited"]
+[connection signal="pressed" from="Button_Moon" to="." method="_on_button_moon_pressed"]
+[connection signal="mouse_entered" from="Button_Sun" to="." method="_on_button_sun_mouse_entered"]
+[connection signal="mouse_exited" from="Button_Sun" to="." method="_on_button_sun_mouse_exited"]
+[connection signal="pressed" from="Button_Sun" to="." method="_on_button_sun_pressed"]

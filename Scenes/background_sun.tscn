@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://e8tasw4c2o13"]
+
+[ext_resource type="Texture2D" uid="uid://7vwv1mn8qyh6" path="res://Assets/background Sunny concept art.png" id="1_xfjkb"]
+
+[node name="Background_Sun" type="Node2D" unique_id=1938441251]
+metadata/_edit_lock_ = true
+
+[node name="BackgroundSunnyConceptArt" type="Sprite2D" parent="." unique_id=1257877407]
+position = Vector2(960.0001, 540.00006)
+scale = Vector2(0.5419136, 0.45723966)
+texture = ExtResource("1_xfjkb")
