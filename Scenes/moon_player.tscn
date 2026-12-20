@@ -59,7 +59,3 @@ autoplay = "moon_idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1648252230]
 position = Vector2(24, -40)
 shape = SubResource("RectangleShape2D_j0yb0")
-
-[node name="Label NEU" type="Label" parent="." unique_id=331412965]
-offset_right = 40.0
-offset_bottom = 23.0
