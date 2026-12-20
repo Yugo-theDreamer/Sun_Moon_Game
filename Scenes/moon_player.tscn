@@ -53,12 +53,9 @@ script = ExtResource("1_kvcog")
 position = Vector2(-1.5258787e-05, -287.26077)
 scale = Vector2(0.47826084, 0.47826105)
 sprite_frames = SubResource("SpriteFrames_j0yb0")
-animation = &"moon_idle"
+animation = &"moon_walk"
 autoplay = "moon_idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1648252230]
 position = Vector2(24, -40)
 shape = SubResource("RectangleShape2D_j0yb0")
-
-[node name="Camera2D" type="Camera2D" parent="CollisionShape2D" unique_id=1988383075]
-position = Vector2(-16, -288)
