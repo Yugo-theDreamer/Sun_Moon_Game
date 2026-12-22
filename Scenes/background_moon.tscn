@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dgko8vye28eaa" path="res://Scenes/moon_player.tscn" id="1_ide0r"]
 [ext_resource type="Texture2D" uid="uid://dg5fflusyygs2" path="res://Assets/background Moony concept art.png" id="1_j71qv"]
 [ext_resource type="Script" uid="uid://cy7ptowoigtlf" path="res://Scripts/background_moon.gd" id="1_jt7s6"]
+[ext_resource type="FontFile" uid="uid://4hdkri0mv2nd" path="res://Assets/lazy_dog.ttf" id="4_jkv7f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j0yb0"]
 size = Vector2(1920, 792)
@@ -22,3 +23,16 @@ texture = ExtResource("1_j71qv")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sperrzone" unique_id=1871125159]
 position = Vector2(960, 396)
 shape = SubResource("RectangleShape2D_j0yb0")
+
+[node name="Sign" type="Button" parent="Sperrzone/CollisionShape2D" unique_id=511786269]
+offset_left = 352.0
+offset_top = 204.0
+offset_right = 696.0
+offset_bottom = 356.0
+theme_override_fonts/font = ExtResource("4_jkv7f")
+theme_override_font_sizes/font_size = 78
+text = "SIGN"
+
+[connection signal="pressed" from="Sperrzone/CollisionShape2D/Sign" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Sperrzone/CollisionShape2D/Sign" to="." method="_on_sign_pressed"]
+[connection signal="pressed" from="Sperrzone/CollisionShape2D/Sign" to="Sperrzone/CollisionShape2D/Sign" method="_on_pressed"]

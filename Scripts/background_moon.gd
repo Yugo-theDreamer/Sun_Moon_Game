@@ -6,7 +6,17 @@ func _ready() -> void:
 	$Moon_Player.global_position = Vector2(400,900)
 	$Moon_Player.set_start_position()
 
+const lines: Array[String] = [
+	"You found a Sign!",
+	"It displays nothing tho...",
+	]
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+#func _unhandled_input(event):
+	#if event.is_action_pressed("interact"):
+	#	if interaction_area.get_overlapping_bodies().size() > 0:
+	#		Interactionlabel.hide_label()
+
+
+func _on_sign_pressed():
+	DialogManager.start_dialog(global_position, lines)
